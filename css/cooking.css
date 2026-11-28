@@ -17,6 +17,10 @@
     --ck-text-tertiary: #6e6e73;
     --ck-accent: #e5c07b;
     --ck-accent-soft: rgba(229, 192, 123, 0.14);
+    --ck-cat-appetizer: #34d399;
+    --ck-cat-entree: #f97316;
+    --ck-cat-dessert: #e5c07b;
+    --ck-cat-drinks: #f472b6;
     --ck-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     --ck-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ck-radius-sm: 10px;
@@ -210,6 +214,21 @@ body.cooking-page .external-wrapper {
 .courses-section {
     padding: 88px 0 72px;
     background: var(--ck-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.courses-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(229, 192, 123, 0.08) 0%, transparent 72%);
+}
+
+.courses-section > .container {
+    position: relative;
+    z-index: 2;
 }
 
 .section-header-clean {
@@ -368,6 +387,11 @@ body.cooking-page .external-wrapper {
         color: #fff;
     }
 
+    .bento-tile[data-bento-category="Appetizer"]:hover { border-color: rgba(52, 211, 153, 0.48); }
+    .bento-tile[data-bento-category="Entree"]:hover { border-color: rgba(249, 115, 22, 0.48); }
+    .bento-tile[data-bento-category="Dessert"]:hover { border-color: rgba(229, 192, 123, 0.5); }
+    .bento-tile[data-bento-category="Drinks"]:hover { border-color: rgba(244, 114, 182, 0.48); }
+
     .bento-tile:hover img.bento-img-layer.is-visible {
         transform: scale(1.045);
         transition: opacity 850ms var(--ck-ease-out), transform 420ms var(--ck-ease-out);
@@ -387,6 +411,11 @@ body.cooking-page .external-wrapper {
     letter-spacing: 0.02em;
     margin-bottom: 6px;
 }
+
+.bento-tile[data-bento-category="Appetizer"] .bento-count { color: var(--ck-cat-appetizer); }
+.bento-tile[data-bento-category="Entree"] .bento-count { color: var(--ck-cat-entree); }
+.bento-tile[data-bento-category="Dessert"] .bento-count { color: var(--ck-cat-dessert); }
+.bento-tile[data-bento-category="Drinks"] .bento-count { color: var(--ck-cat-drinks); }
 
 .bento-tile h3 {
     font-size: 22px;
@@ -493,6 +522,7 @@ body.cooking-page .external-wrapper {
 }
 
 .recipe-filter-pills {
+    position: relative;
     display: inline-flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -502,7 +532,25 @@ body.cooking-page .external-wrapper {
     border-radius: 999px;
 }
 
+.filter-pill-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 999px;
+    background: #f5f5f7;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: transform 220ms var(--ck-ease-out), width 220ms var(--ck-ease-out), height 220ms var(--ck-ease-out), opacity 160ms ease-out;
+}
+
+.recipe-filter-pills.has-indicator .filter-pill-indicator {
+    opacity: 1;
+}
+
 .filter-pill {
+    position: relative;
+    z-index: 1;
     background: transparent;
     border: none;
     color: var(--ck-text-secondary);
@@ -532,6 +580,10 @@ body.cooking-page .external-wrapper {
     font-weight: 600;
 }
 
+.recipe-filter-pills.has-indicator .filter-pill.is-active {
+    background: transparent;
+}
+
 .pill-count {
     display: inline-block;
     margin-left: 5px;
@@ -554,6 +606,14 @@ body.cooking-page .external-wrapper {
     border-radius: var(--ck-radius-lg);
     max-width: 480px;
     margin: 24px auto;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 200ms var(--ck-ease-out), transform 200ms var(--ck-ease-out);
+
+    @starting-style {
+        opacity: 0;
+        transform: scale(0.97);
+    }
 }
 
 .recipes-empty-state p {
@@ -600,6 +660,11 @@ body.cooking-page .external-wrapper {
         transform: translateY(-3px);
     }
 
+    .card-food[data-cat="Appetizer"]:hover { border-color: rgba(52, 211, 153, 0.42); }
+    .card-food[data-cat="Entree"]:hover { border-color: rgba(249, 115, 22, 0.42); }
+    .card-food[data-cat="Dessert"]:hover { border-color: rgba(229, 192, 123, 0.44); }
+    .card-food[data-cat="Drinks"]:hover { border-color: rgba(244, 114, 182, 0.42); }
+
     .card-food:hover .img-wrapper img {
         transform: scale(1.04);
     }
@@ -625,7 +690,7 @@ body.cooking-page .external-wrapper {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: rgba(12, 12, 14, 0.68);
+    background: rgba(12, 12, 14, 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -636,6 +701,26 @@ body.cooking-page .external-wrapper {
     padding: 4px 10px;
     border-radius: 999px;
     z-index: 2;
+}
+
+.card-cat-badge[data-cat="Appetizer"] {
+    color: var(--ck-cat-appetizer);
+    border-color: rgba(52, 211, 153, 0.36);
+}
+
+.card-cat-badge[data-cat="Entree"] {
+    color: var(--ck-cat-entree);
+    border-color: rgba(249, 115, 22, 0.36);
+}
+
+.card-cat-badge[data-cat="Dessert"] {
+    color: var(--ck-cat-dessert);
+    border-color: rgba(229, 192, 123, 0.38);
+}
+
+.card-cat-badge[data-cat="Drinks"] {
+    color: var(--ck-cat-drinks);
+    border-color: rgba(244, 114, 182, 0.36);
 }
 
 .card-food .cardBody {
@@ -803,6 +888,21 @@ body.cooking-page .external-wrapper {
     background: var(--ck-bg);
     border-top: 1px solid var(--ck-border);
     text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-cooking::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 58% 65% at 50% 50%, rgba(229, 192, 123, 0.1) 0%, transparent 72%);
+}
+
+.about-cooking > .container {
+    position: relative;
+    z-index: 2;
 }
 
 .about-cooking-inner {
@@ -1339,7 +1439,11 @@ body.cooking-page .external-wrapper {
     font-size: 14.5px;
     line-height: 1.5;
     color: rgba(245, 245, 247, 0.9);
-    transition: background-color 140ms ease-out;
+    transition: background-color 140ms ease-out, transform 140ms var(--ck-ease-out);
+}
+
+.food-detail .ingredient-list li.ingredient-item:active {
+    transform: scale(0.985);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1366,6 +1470,16 @@ body.cooking-page .external-wrapper {
 .ingredient-check:checked {
     background: var(--ck-accent);
     border-color: var(--ck-accent);
+    animation: ckCheckPop 180ms var(--ck-ease-out);
+}
+
+@keyframes ckCheckPop {
+    0% {
+        transform: scale(0.86);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 .ingredient-check:checked::after {
@@ -1422,7 +1536,11 @@ body.cooking-page .external-wrapper {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    transition: background-color 140ms ease-out, opacity 180ms ease-out;
+    transition: background-color 140ms ease-out, opacity 180ms ease-out, transform 140ms var(--ck-ease-out);
+}
+
+.recipe-step-item:active {
+    transform: scale(0.985);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1561,10 +1679,18 @@ body.cooking-page .external-wrapper {
     .card-food,
     .card-food .img-wrapper img,
     .filter-pill,
+    .filter-pill-indicator,
     .ck-back-pill,
-    .recipe-action-btn {
+    .recipe-action-btn,
+    .ingredient-item,
+    .recipe-step-item,
+    .recipes-empty-state {
         transition: opacity 150ms ease !important;
         transform: none !important;
+    }
+
+    .ingredient-check:checked {
+        animation: none !important;
     }
 }
 

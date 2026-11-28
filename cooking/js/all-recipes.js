@@ -62,12 +62,14 @@
         window.history.replaceState(null, '', url.pathname + url.search);
     };
 
-    const buildCard = (r) => `
+    const buildCard = (r) => {
+        const cat = escapeHtml(r.category);
+        return `
         <div class="col-md-6 col-lg-4">
-            <a class="card-food" href="../${encodeURIComponent(r.slug)}/">
+            <a class="card-food" href="../${encodeURIComponent(r.slug)}/" data-cat="${cat}">
                 <div class="img-wrapper">
                     <img src="../${escapeHtml(r.image)}" alt="${escapeHtml(r.title)}" loading="lazy">
-                    <span class="card-cat-badge">${escapeHtml(r.category)}</span>
+                    <span class="card-cat-badge" data-cat="${cat}">${cat}</span>
                 </div>
                 <div class="cardBody">
                     <h2 class="title">${escapeHtml(r.title)}</h2>
@@ -83,6 +85,7 @@
             </a>
         </div>
     `;
+    };
 
     const matchesTime = (mins) => {
         if (activeTime === 'all') return true;
@@ -126,12 +129,43 @@
         gridEl.innerHTML = filtered.map(buildCard).join('');
     };
 
-    const applyCategoryUI = () => {
+    const pillBar = document.querySelector('.recipe-filter-pills');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pillIndicator = null;
+
+    if (pillBar && !prefersReducedMotion) {
+        pillIndicator = document.createElement('span');
+        pillIndicator.className = 'filter-pill-indicator';
+        pillIndicator.setAttribute('aria-hidden', 'true');
+        pillBar.prepend(pillIndicator);
+    }
+
+    const positionPillIndicator = (instant = false) => {
+        if (!pillBar || !pillIndicator) return;
+        const activePill = pillBar.querySelector('.filter-pill.is-active');
+        if (!activePill) return;
+        if (instant) {
+            pillIndicator.style.transition = 'none';
+        }
+        pillIndicator.style.width = `${activePill.offsetWidth}px`;
+        pillIndicator.style.height = `${activePill.offsetHeight}px`;
+        pillIndicator.style.transform = `translate3d(${activePill.offsetLeft}px, ${activePill.offsetTop}px, 0)`;
+        pillBar.classList.add('has-indicator');
+        if (instant) {
+            void pillIndicator.offsetWidth;
+            pillIndicator.style.transition = '';
+        }
+    };
+
+    window.addEventListener('resize', () => positionPillIndicator(true), { passive: true });
+
+    const applyCategoryUI = (instant = false) => {
         categoryPills.forEach((p) => {
             const active = p.dataset.category === activeCategory;
             p.classList.toggle('is-active', active);
             p.setAttribute('aria-selected', String(active));
         });
+        positionPillIndicator(instant);
     };
 
     const init = async () => {
@@ -181,7 +215,9 @@
             }
             if (params.get('category') && counts[params.get('category')] !== undefined) {
                 activeCategory = params.get('category');
-                applyCategoryUI();
+                applyCategoryUI(true);
+            } else {
+                positionPillIndicator(true);
             }
             if (params.get('time') && timeSelect && ['all', 'quick', 'medium', 'long'].includes(params.get('time'))) {
                 activeTime = params.get('time');

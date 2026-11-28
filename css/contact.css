@@ -156,6 +156,7 @@ button.channel-card {
 
 /* Crisp White Paper Form Card */
 .contact-form-card {
+    --contact-active-accent: var(--fj-accent);
     position: relative;
     background: var(--fj-surface);
     border: 1px solid var(--fj-rule-strong);
@@ -172,7 +173,8 @@ button.channel-card {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--fj-accent) 0%, var(--fj-teal) 48%, var(--fj-coral) 100%);
+    background: var(--contact-active-accent);
+    transition: background-color 200ms ease-out;
 }
 
 .topic-picker-group {
@@ -271,8 +273,8 @@ button.channel-card {
 .fj-input:focus {
     outline: none;
     background: #ffffff;
-    border-color: var(--fj-accent);
-    box-shadow: 0 0 0 3px rgba(20, 52, 203, 0.12);
+    border-color: var(--contact-active-accent, var(--fj-accent));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--contact-active-accent, var(--fj-accent)) 16%, transparent);
 }
 
 textarea.fj-input {
@@ -288,6 +290,14 @@ textarea.fj-input {
     border: 1px solid #fecaca;
     color: #b91c1c;
     font-size: 13.5px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms var(--fj-ease-out), transform 200ms var(--fj-ease-out);
+
+    @starting-style {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
 }
 
 .form-submit-row {
@@ -313,6 +323,14 @@ textarea.fj-input {
 .contact-success-state {
     text-align: center;
     padding: 36px 16px;
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    transition: opacity 280ms var(--fj-ease-out), transform 280ms var(--fj-ease-out);
+
+    @starting-style {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
 }
 
 .success-icon-ring {
@@ -327,6 +345,30 @@ textarea.fj-input {
     align-items: center;
     justify-content: center;
     font-size: 26px;
+    transform: scale(1);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @starting-style {
+        transform: scale(0.85);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-success-state,
+    .form-error-banner {
+        transform: none;
+        transition: opacity 180ms ease;
+
+        @starting-style {
+            opacity: 0;
+            transform: none;
+        }
+    }
+
+    .success-icon-ring {
+        transform: none;
+        transition: none;
+    }
 }
 
 .contact-success-state h3 {

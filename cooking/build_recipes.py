@@ -164,12 +164,13 @@ def render_instructions_html(sections: list) -> str:
 
 
 def render_recipe_card(r: dict, href_prefix: str = "../", img_prefix: str = "../", heading_tag: str = "h3") -> str:
+    cat = esc(r["category"])
     return (
         f'        <div class="col-md-6 col-lg-4">\n'
-        f'            <a class="card-food" href="{href_prefix}{esc(r["slug"])}/">\n'
+        f'            <a class="card-food" href="{href_prefix}{esc(r["slug"])}/" data-cat="{cat}">\n'
         f'                <div class="img-wrapper">\n'
         f'                    <img src="{img_prefix}{esc(r["image"])}" alt="{esc(r["title"])}" loading="lazy">\n'
-        f'                    <span class="card-cat-badge">{esc(r["category"])}</span>\n'
+        f'                    <span class="card-cat-badge" data-cat="{cat}">{cat}</span>\n'
         f'                </div>\n'
         f'                <div class="cardBody">\n'
         f'                    <{heading_tag} class="title">{esc(r["title"])}</{heading_tag}>\n'

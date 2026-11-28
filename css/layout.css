@@ -74,7 +74,7 @@ body.realestate-page {
     --fj-accent-border: #dcc89e;
 }
 
-/* Late-Night Vinyl & Warm Cue-Amber for DJ */
+/* Late-Night Vinyl & Electric Violet for DJ */
 body.dj-page {
     --fj-bg: #0d0d0f;
     --fj-bg-alt: #141418;
@@ -86,10 +86,10 @@ body.dj-page {
     --fj-ink-subtle: #767682;
     --fj-rule: rgba(255, 255, 255, 0.1);
     --fj-rule-strong: rgba(255, 255, 255, 0.2);
-    --fj-accent: #ff5500;
-    --fj-accent-ink: #ff7733;
-    --fj-accent-soft: rgba(255, 85, 0, 0.12);
-    --fj-accent-border: rgba(255, 85, 0, 0.32);
+    --fj-accent: #a855f7;
+    --fj-accent-ink: #9333ea;
+    --fj-accent-soft: rgba(168, 85, 247, 0.14);
+    --fj-accent-border: rgba(168, 85, 247, 0.36);
     color-scheme: dark;
 }
 
@@ -164,7 +164,7 @@ img {
 }
 
 body.dj-page ::selection {
-    background: rgba(255, 85, 0, 0.28);
+    background: rgba(168, 85, 247, 0.32);
     color: #ffffff;
 }
 

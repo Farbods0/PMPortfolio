@@ -248,7 +248,17 @@
             const topicInput = document.getElementById('contact-topic');
             const subjectInput = document.getElementById('contact-subject');
             const messageBox = document.getElementById('message');
+            const formCard = document.querySelector('.contact-form-card');
             const pills = Array.from(document.querySelectorAll('.topic-pill'));
+            const topicAccentMap = {
+                product: 'var(--fj-accent)',
+                advisory: 'var(--fj-teal)',
+                'real-estate': 'var(--fj-brass)',
+                dj: 'var(--fj-coral)',
+                cooking: 'var(--fj-amber)',
+                mentorship: 'var(--fj-indigo)',
+                other: 'var(--fj-ink)',
+            };
 
             const selectTopic = (selectedPill) => {
                 if (!selectedPill) return;
@@ -258,6 +268,10 @@
                     p.setAttribute('aria-checked', String(isMatch));
                 });
                 const topic = selectedPill.dataset.topic || 'Other';
+                const slug = selectedPill.dataset.slug || 'other';
+                if (formCard) {
+                    formCard.style.setProperty('--contact-active-accent', topicAccentMap[slug] || 'var(--fj-accent)');
+                }
                 if (topicInput) {
                     topicInput.value = topic;
                 }
