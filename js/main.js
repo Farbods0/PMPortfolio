@@ -229,6 +229,12 @@
     }
 
     // Shared copy-to-clipboard helper for [data-copy-text] buttons
+    const trackEvent = (eventName, params = {}) => {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params);
+        }
+    };
+
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {
         btn.addEventListener('click', async () => {
             const text = btn.dataset.copyText;
@@ -243,6 +249,10 @@
                 document.execCommand('copy');
                 document.body.removeChild(tmp);
             }
+            trackEvent('copy_contact_info', {
+                copy_target: text.includes('@') ? 'email' : 'other',
+                source_page: window.location.pathname
+            });
             const labelEl = btn.querySelector('[data-copy-label]');
             const prev = labelEl ? labelEl.textContent : '';
             btn.classList.add('is-copied');
@@ -257,4 +267,128 @@
             }, 2000);
         });
     });
+
+    // GA4 custom event tracking across portfolio sections
+    const classifyPlatform = (href) => {
+        if (href.startsWith('mailto:')) return 'email';
+        if (href.startsWith('tel:')) return 'phone';
+        try {
+            const host = new URL(href, window.location.origin).hostname.replace(/^www\./, '').toLowerCase();
+            if (host.includes('linkedin.com')) return 'linkedin';
+            if (host.includes('instagram.com')) return 'instagram';
+            if (host.includes('tiktok.com')) return 'tiktok';
+            if (host.includes('twitch.tv')) return 'twitch';
+            if (host.includes('soundcloud.com')) return 'soundcloud';
+            if (host.includes('mixcloud.com')) return 'mixcloud';
+            if (host.includes('spotify.com')) return 'spotify';
+            if (host.includes('youtube.com') || host.includes('youtu.be')) return 'youtube';
+            if (host.includes('github.com')) return 'github';
+            if (host.includes('visa.com')) return 'visa';
+            return host;
+        } catch {
+            return 'external';
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (link) {
+            const rawHref = link.getAttribute('href') || '';
+            const label = (link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 80);
+
+            if (/\.pdf(\?|$)/i.test(rawHref) || link.hasAttribute('download')) {
+                const fileName = decodeURIComponent(rawHref.split('/').pop().split('?')[0] || 'resume.pdf');
+                trackEvent('resume_download', {
+                    file_name: fileName,
+                    cta_label: label || 'Download Resume',
+                    source_page: window.location.pathname
+                });
+            } else if (rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+                trackEvent('outbound_click', {
+                    link_platform: classifyPlatform(rawHref),
+                    link_domain: rawHref.startsWith('mailto:') ? 'mailto' : 'tel',
+                    cta_label: label
+                });
+            } else if (/^https?:\/\//i.test(rawHref)) {
+                try {
+                    const url = new URL(rawHref);
+                    if (url.hostname !== window.location.hostname) {
+                        trackEvent('outbound_click', {
+                            link_platform: classifyPlatform(rawHref),
+                            link_domain: url.hostname.replace(/^www\./, ''),
+                            cta_label: label
+                        });
+                    }
+                } catch {
+                    // Ignore malformed URLs
+                }
+            }
+
+            const worldCard = link.closest('.world-card');
+            if (worldCard) {
+                const titleEl = worldCard.querySelector('h3');
+                trackEvent('world_card_click', {
+                    section_name: (titleEl ? titleEl.textContent : label).trim()
+                });
+            }
+
+            const bentoTile = link.closest('[data-bento-category]');
+            if (bentoTile) {
+                trackEvent('recipe_category_click', {
+                    recipe_category: bentoTile.dataset.bentoCategory || label
+                });
+            }
+        }
+
+        const stageBtn = e.target.closest('[data-stage-btn]');
+        if (stageBtn) {
+            trackEvent('dj_tab_select', {
+                dj_tab: stageBtn.dataset.stageBtn || ''
+            });
+        }
+
+        const topicPill = e.target.closest('.topic-pill[data-topic]');
+        if (topicPill) {
+            trackEvent('contact_topic_select', {
+                contact_topic: topicPill.dataset.topic || ''
+            });
+        }
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', () => {
+            const topicInput = document.getElementById('contact-topic');
+            trackEvent('contact_submit', {
+                contact_topic: topicInput ? topicInput.value : 'Unknown'
+            });
+        });
+    }
+
+    // Track individual recipe page views cleanly
+    const recipeMatch = window.location.pathname.match(/^\/cooking\/recipes\/([^/]+)\/?$/);
+    if (recipeMatch && recipeMatch[1]) {
+        trackEvent('recipe_view', {
+            recipe_name: recipeMatch[1]
+        });
+    }
+
+    // Track scroll depth milestones (25%, 50%, 75%, 90%)
+    const scrollMilestones = [25, 50, 75, 90];
+    const firedMilestones = new Set();
+    const checkScrollMilestones = () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight <= 0) return;
+        const pct = Math.round(((window.scrollY || 0) / docHeight) * 100);
+        for (const m of scrollMilestones) {
+            if (pct >= m && !firedMilestones.has(m)) {
+                firedMilestones.add(m);
+                trackEvent('scroll_depth', {
+                    scroll_percent: m,
+                    source_page: window.location.pathname
+                });
+            }
+        }
+    };
+    window.addEventListener('scroll', checkScrollMilestones, { passive: true });
 })();
