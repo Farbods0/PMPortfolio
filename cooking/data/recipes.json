@@ -4440,6 +4440,296 @@
     ]
   },
   {
+    "slug": "brown-butter-chocolate-chip-cookies",
+    "aliases": [
+      "chocolate-chip-cookies",
+      "brown-butter-cookies",
+      "cookies"
+    ],
+    "title": "Brown Butter Chocolate Chip Cookies",
+    "category": "Dessert",
+    "description": "Bakery style brown butter chocolate chip cookies loaded with 64% Guittard dark chocolate chunks, flaky sea salt, and a 48 to 54 hour cold rest.",
+    "image": "assets/optimized/brown-butter-chocolate-chip-cookies.webp",
+    "prepTime": "55 mins",
+    "totalTime": "55 hours",
+    "yield": "26 cookies (85g each)",
+    "yieldIcon": "lucide:cookie",
+    "ingredientGroups": [
+      {
+        "title": "Cookie Dough (Double Batch: 26 Cookies at 85g)",
+        "items": [
+          "450g unsalted butter (4 sticks)",
+          "60g ice (2 standard ice cubes)",
+          "560g all purpose flour",
+          "6g baking soda (1 1/2 tsp)",
+          "8g fine sea salt (about 1 1/2 tsp)",
+          "280g granulated sugar",
+          "280g dark brown sugar",
+          "200g large eggs (4 large eggs, room temperature)",
+          "20g vanilla extract (20mL / 4 tsp)",
+          "450g Guittard 64% Semisweet Baking Bars (8 bars from 3 boxes total, chopped into 1/4 inch to 1/2 inch chunks with shavings and dust)"
+        ]
+      },
+      {
+        "title": "Topping, Finishing & Supplies",
+        "items": [
+          "60g Guittard 64% Semisweet Baking Bar (9th bar from the 3 boxes, chopped into larger flat chunks for Monday topping)",
+          "Flaky sea salt (Maldon, or a very light pinch of coarse kosher salt)",
+          "Parchment paper and plastic wrap (for baking sheets, sealing the dough bowl, and layering in storage containers)"
+        ]
+      }
+    ],
+    "instructionSections": [
+      {
+        "title": "Master Schedule (Saturday to Monday)",
+        "steps": [
+          {
+            "type": "step",
+            "html": "<strong>Sat 12:00 PM · Mise en place (15 min):</strong> Weigh ingredients, mix dry bowl, chop all 9 Guittard bars."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Sat 12:15 PM · Brown butter on Control Freak (12 min):</strong> Dry pan, Pan Control at 250°F, then 295°F."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Sat 12:27 PM · Rehydrate &amp; chill butter (25 to 30 min):</strong> Whisk in 60g ice, chill to 68°F to 72°F."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Sat 12:57 PM · Mix dough (10 min):</strong> Whip eggs 5 min, mix butter and brown sugar, dry bowl, 450g chocolate."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Sat 1:07 PM · 48 to 54 hour cold rest (~52 hrs):</strong> Wrap tightly in bowl, refrigerate until Monday evening."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Mon 5:20 PM · Temper dough (30 to 40 min):</strong> Pull bowl from fridge so dough softens slightly for scooping."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Mon 5:55 PM · Preheat &amp; shape at 85g each (20 min):</strong> 325°F (165°C), weigh and tear and press 26 balls."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Mon 6:15 PM · Bake Rounds 1, 2 &amp; 3 (90 min):</strong> 3 rounds (9, 9, 8 cookies), 17 to 19 min plus 10 to 12 min pan rest."
+          },
+          {
+            "type": "step",
+            "html": "<strong>Mon 7:45 PM · Full cool &amp; pack (45 min):</strong> Cool 100% to room temp, pack airtight with parchment for Tuesday."
+          }
+        ]
+      },
+      {
+        "title": "Saturday: Dough Build & 48 to 54 Hour Cold Rest",
+        "steps": [
+          {
+            "type": "subheading",
+            "html": "Step 1: Weigh and prep ingredients (Sat 12:00 PM · 15 min)"
+          },
+          {
+            "type": "step",
+            "html": "1. Pull <strong>4 eggs</strong> out of the fridge so they come to room temperature."
+          },
+          {
+            "type": "step",
+            "html": "2. In a <strong>regular mixing bowl</strong> (keep your stand mixer bowl clean for Step 5), whisk together your <strong>dry ingredients</strong>: <strong>560g all purpose flour</strong>, <strong>6g baking soda</strong>, and <strong>8g fine sea salt</strong>. Set aside."
+          },
+          {
+            "type": "step",
+            "html": "3. Chop <strong>8 Guittard bars (450g)</strong> into 1/4 inch to 1/2 inch chunks, keeping all fine shavings and dust."
+          },
+          {
+            "type": "step",
+            "html": "4. Chop the <strong>9th bar (60g)</strong> into larger flat chunks and seal in a small bag at room temp for Monday topping."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 2: Melt butter and evaporate its moisture (Sat 12:15 PM · 6 to 8 min · Control Freak: Pan Control, 250°F / 121°C, Medium Intensity)"
+          },
+          {
+            "type": "step",
+            "html": "5. Put a <strong>dry</strong>, light colored stainless steel saucepan on the Control Freak. <strong>Do not add water</strong> (you are only cooking off the water naturally inside the butter)."
+          },
+          {
+            "type": "step",
+            "html": "6. Add all <strong>450g butter (4 sticks)</strong> and swirl occasionally."
+          },
+          {
+            "type": "step",
+            "html": "7. Keep going at 250°F even after it melts. Wait until the loud crackling quiets down, the big bubbles settle into a finer foam, and pale milk solids separate at the bottom."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 3: Brown the milk solids (Sat 12:23 PM · 3 to 4 min · Control Freak: Pan Control, 295°F / 146°C, Medium Intensity)"
+          },
+          {
+            "type": "step",
+            "html": "8. Bump Pan Control to <strong>295°F</strong> and stir constantly with a heatproof silicone spatula, scraping the bottom so the milk solids toast evenly."
+          },
+          {
+            "type": "step",
+            "html": "9. Push aside the <strong>second, denser foam</strong> with your spatula to check the color underneath."
+          },
+          {
+            "type": "step",
+            "html": "10. Turn off the cooktop the moment the specks turn deep hazelnut amber (not black) and smell intensely nutty."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 4: Rehydrate with ice and chill the butter (Sat 12:27 PM · 25 to 30 min · Target Temp: 68°F to 72°F)"
+          },
+          {
+            "type": "step",
+            "html": "11. Immediately scrape the butter and every browned speck into a large heatproof bowl to stop carryover cooking."
+          },
+          {
+            "type": "step",
+            "html": "12. Drop in <strong>60g ice (2 cubes)</strong> and whisk 30 to 45 seconds until completely melted."
+          },
+          {
+            "type": "step",
+            "html": "13. Refrigerate <strong>20 to 30 minutes</strong>, whisking once halfway through. Pull it out once it reaches <strong>68°F to 72°F</strong> and looks cloudy and solidifying around the edges."
+          },
+          {
+            "type": "step",
+            "html": "14. Whisk vigorously on the counter until smooth and creamy (like thick applesauce), then leave it on the counter during Step 5."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 5: Whip eggs, granulated sugar, and vanilla (Sat 12:57 PM · 5 min · Stand Mixer: Whisk Attachment, Speed 6)"
+          },
+          {
+            "type": "step",
+            "html": "15. Add <strong>280g granulated sugar</strong>, <strong>200g eggs (4 eggs)</strong>, and <strong>20g vanilla</strong> to your clean stand mixer bowl."
+          },
+          {
+            "type": "step",
+            "html": "16. Whip on medium high (<strong>speed 6</strong>) for <strong>5 full minutes</strong> until pale, thick, and falling off the whisk in slow ribbons."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 6: Bring the dough together (Sat 1:02 PM · 5 min · Stand Mixer: Paddle Attachment)"
+          },
+          {
+            "type": "step",
+            "html": "17. Swap to the <strong>paddle attachment</strong>. Add the cooled brown butter (scrape in every browned speck) and <strong>280g dark brown sugar</strong>. Mix on <strong>speed 4</strong> for <strong>30 to 45 seconds</strong>."
+          },
+          {
+            "type": "step",
+            "html": "18. Add the <strong>dry ingredients from your regular bowl (560g flour, 6g baking soda, 8g fine sea salt)</strong>. Mix on <strong>speed 2</strong> for <strong>45 to 60 seconds</strong> until only faint flour streaks remain."
+          },
+          {
+            "type": "step",
+            "html": "19. Dump in <strong>450g chopped Guittard chocolate</strong> (including all shavings and dust) and mix <strong>15 to 20 seconds</strong> just to distribute."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 7: Wrap and start the 48 to 54 hour cold rest (Sat 1:07 PM · Fridge until Monday evening)"
+          },
+          {
+            "type": "step",
+            "html": "20. Leave the dough right in the stand mixer bowl (or move to a lidded airtight container to save fridge space)."
+          },
+          {
+            "type": "step",
+            "html": "21. Press plastic wrap <strong>directly onto the surface of the dough</strong> so it does not form a dry crust, then wrap a second tight layer over the top rim of the bowl."
+          },
+          {
+            "type": "step",
+            "html": "22. Refrigerate until Monday evening (~48 to 54 hours)."
+          }
+        ]
+      },
+      {
+        "title": "Monday Evening: Temper, Bake & Pack for Tuesday",
+        "steps": [
+          {
+            "type": "subheading",
+            "html": "Step 1: Temper the dough (Mon 5:20 PM · 30 to 40 min)"
+          },
+          {
+            "type": "step",
+            "html": "1. Pull the bowl from the fridge <strong>30 to 40 minutes</strong> before shaping so it softens just enough to scoop while staying cool to the touch."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 2: Preheat oven and shape cookies (Mon 5:55 PM · 20 min · Oven: 325°F / 165°C, upper &amp; lower third racks)"
+          },
+          {
+            "type": "step",
+            "html": "2. Preheat oven to <strong>325°F (165°C)</strong> and line two half sheet pans with parchment paper."
+          },
+          {
+            "type": "step",
+            "html": "3. Weigh out <strong>85g portions</strong> (26 cookies total)."
+          },
+          {
+            "type": "step",
+            "html": "4. Roll each portion roughly into a ball, <strong>tear it in half</strong>, and press the smooth sides back together so the rough, jagged interior faces straight up."
+          },
+          {
+            "type": "step",
+            "html": "5. Arrange <strong>Round 1 (9 cookies)</strong>: <strong>5 balls</strong> on one sheet and <strong>4</strong> on the other, spaced at least <strong>3.5 inches apart</strong>. Put the remaining 17 shaped balls back in the fridge."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 3: Top and bake Round 1 (Mon 6:15 PM · 17 to 19 min · Rotate at 9 min)"
+          },
+          {
+            "type": "step",
+            "html": "6. Press 2 or 3 reserved big Guittard chocolate chunks onto the very top of each dough ball."
+          },
+          {
+            "type": "step",
+            "html": "7. Bake <strong>9 minutes</strong>, then swap pans top to bottom and rotate each pan 180 degrees."
+          },
+          {
+            "type": "step",
+            "html": "8. Bake another <strong>8 to 10 minutes</strong> (17 to 19 minutes total). Pull when edges are deeply golden and set while thick centers still look pale and slightly puffed."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 4: Salt and pan rest Round 1 (Mon 6:34 PM · 10 to 12 min)"
+          },
+          {
+            "type": "step",
+            "html": "9. Immediately sprinkle a pinch of flaky sea salt (or a very light pinch of coarse kosher salt) on each cookie and gently press it in so it sticks for Tuesday's commute."
+          },
+          {
+            "type": "step",
+            "html": "10. Leave cookies on the hot baking sheets set on a wire rack for <strong>10 to 12 minutes</strong> so carryover heat sets the fudgy centers."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 5: Bake Rounds 2 and 3 (Mon 6:46 PM · ~60 min total · 17 cookies remaining)"
+          },
+          {
+            "type": "step",
+            "html": "11. Transfer Round 1 to a wire rack and let the pans cool a couple of minutes before relining with fresh parchment."
+          },
+          {
+            "type": "step",
+            "html": "12. Pull cold dough balls from the fridge and repeat the exact chocolate topping, bake (17 to 19 min, rotate at 9 min), salting, and 10 to 12 min pan rest for <strong>Round 2 (9 cookies: 5 and 4)</strong> and <strong>Round 3 (8 cookies: 4 and 4)</strong>."
+          },
+          {
+            "type": "subheading",
+            "html": "Step 6: Cool completely and pack for Tuesday (Mon 7:45 PM · 45 min)"
+          },
+          {
+            "type": "step",
+            "html": "13. Cool all 26 cookies 100% to room temperature on wire racks (until ~8:30 PM)."
+          },
+          {
+            "type": "step",
+            "html": "14. Pack in airtight containers at <strong>room temperature (never the fridge)</strong> with parchment paper between layers so the chocolate pools stay clean overnight."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "yuzu-blackberry-caipiroska",
     "aliases": [
       "caipiroska",
