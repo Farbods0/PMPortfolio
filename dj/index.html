@@ -125,8 +125,8 @@
                     <div class="fj-section-header" data-reveal>
                         <div>
                             <span class="fj-kicker">Featured Crate</span>
-                            <h2 class="dj-display-heading">Latest Recorded Mixes</h2>
-                            <p>Press play right here, or open SoundCloud for the full catalog of house and deep melodic sets.</p>
+                            <h2 class="dj-display-heading">Latest &amp; Top Played Mixes</h2>
+                            <p>Automatically synced from SoundCloud with the newest upload and top two most played full sets.</p>
                         </div>
                         <a href="https://soundcloud.com/farbodjahan" target="_blank" rel="noopener" class="fj-link-arrow">
                             <span>Full SoundCloud profile</span>
@@ -157,32 +157,32 @@
                         </div>
                     </div>
 
-                    <div class="dj-formats-grid" role="tablist" aria-label="Event formats" data-reveal>
-                        <button type="button" class="dj-format-card is-active" data-stage-btn="clubs" role="tab" aria-selected="true">
+                    <div class="dj-formats-grid" aria-label="Event formats" data-reveal>
+                        <button type="button" class="dj-format-card is-active" data-stage-btn="clubs" aria-pressed="true">
                             <div class="dj-format-icon"><iconify-icon icon="lucide:disc-3"></iconify-icon></div>
                             <h3>Clubs &amp; Lounges</h3>
                             <p>Driving basslines, vocal house edits, and smooth mixing built to keep the dancefloor moving.</p>
                         </button>
 
-                        <button type="button" class="dj-format-card" data-stage-btn="weddings" role="tab" aria-selected="false">
+                        <button type="button" class="dj-format-card" data-stage-btn="weddings" aria-pressed="false">
                             <div class="dj-format-icon"><iconify-icon icon="lucide:sparkles"></iconify-icon></div>
                             <h3>Modern Weddings</h3>
                             <p>No cheesy clichés. Relaxed cocktail hour music that builds into a packed dancefloor for the reception.</p>
                         </button>
 
-                        <button type="button" class="dj-format-card" data-stage-btn="corporate" role="tab" aria-selected="false">
+                        <button type="button" class="dj-format-card" data-stage-btn="corporate" aria-pressed="false">
                             <div class="dj-format-icon"><iconify-icon icon="lucide:building-2"></iconify-icon></div>
                             <h3>Corporate &amp; Launches</h3>
                             <p>The right music and energy for product launches, company offsites, and receptions across the Bay Area.</p>
                         </button>
 
-                        <button type="button" class="dj-format-card" data-stage-btn="curation" role="tab" aria-selected="false">
+                        <button type="button" class="dj-format-card" data-stage-btn="curation" aria-pressed="false">
                             <div class="dj-format-icon"><iconify-icon icon="lucide:list-music"></iconify-icon></div>
                             <h3>Playlist Curation</h3>
                             <p>Custom playlists put together for venues, dinner parties, and brands.</p>
                         </button>
 
-                        <button type="button" class="dj-format-card" data-stage-btn="lessons" role="tab" aria-selected="false">
+                        <button type="button" class="dj-format-card" data-stage-btn="lessons" aria-pressed="false">
                             <div class="dj-format-icon"><iconify-icon icon="lucide:sliders"></iconify-icon></div>
                             <h3>1:1 DJ Coaching</h3>
                             <p>Practical coaching on beatmatching, phrasing, EQ transitions, and organizing your Rekordbox library.</p>
@@ -350,7 +350,7 @@
                 stageBtns.forEach((btn) => {
                     const active = btn.dataset.stageBtn === key;
                     btn.classList.toggle('is-active', active);
-                    btn.setAttribute('aria-selected', String(active));
+                    btn.setAttribute('aria-pressed', String(active));
                 });
                 stageImgs.forEach((img) => {
                     img.classList.toggle('is-active', img.dataset.stageImg === key);
