@@ -338,178 +338,169 @@ body.dj-page {
 }
 
 /* ==========================================================================
-   Livestream Countdown Card
+   Signature Sound & Booking Logistics
    ========================================================================== */
 
-.dj-stream-section {
+.dj-sound-section {
     background: var(--fj-bg-elevated);
     border-bottom: 1px solid var(--fj-border);
 }
 
-.dj-stream-card {
-    max-width: 880px;
-    margin: 0 auto;
-    text-align: center;
-    background: radial-gradient(ellipse at top, rgba(168, 85, 247, 0.16) 0%, rgba(18, 18, 25, 0.96) 68%);
-    border: 1px solid rgba(168, 85, 247, 0.25);
-    border-radius: var(--fj-radius-xl);
-    padding: 48px 36px;
-}
-
-.dj-live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(168, 85, 247, 0.14);
-    border: 1px solid rgba(168, 85, 247, 0.34);
-    color: #e9d5ff;
-    font-size: 12.5px;
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.dj-live-pill.is-live {
-    background: rgba(244, 63, 94, 0.18);
-    border-color: rgba(244, 63, 94, 0.5);
-    color: #fecdd3;
-}
-
-.live-dot {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #a855f7;
-    box-shadow: 0 0 10px #a855f7;
-}
-
-.dj-live-pill.is-live .live-dot {
-    background: #f43f5e;
-    box-shadow: 0 0 12px #f43f5e;
-}
-
-.dj-live-pill.is-live .live-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #f43f5e;
-    animation: djLivePulse 1.8s ease-out infinite;
-}
-
-@keyframes djLivePulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    100% {
-        transform: scale(2.1);
-        opacity: 0;
-    }
-}
-
-.dj-stream-header h2 {
-    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-    margin: 0 0 8px;
-}
-
-.dj-stream-sub {
-    font-size: 15px;
-    color: var(--fj-text-secondary);
-    margin: 0 0 34px;
-}
-
-.dj-countdown-grid {
+.dj-vibes-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    max-width: 640px;
-    margin: 0 auto 32px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
-.cd-unit {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--fj-radius-md);
-    padding: 20px 12px;
+.dj-vibe-card {
+    background: var(--fj-surface);
+    border: 1px solid var(--fj-border);
+    border-radius: var(--fj-radius-lg);
+    padding: 22px 20px;
     display: flex;
     flex-direction: column;
+    gap: 10px;
+    color: var(--fj-text);
+    text-decoration: none;
+    transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 220ms var(--fj-ease-out);
+}
+
+.dj-vibe-card:active {
+    transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dj-vibe-card:hover {
+        border-color: rgba(168, 85, 247, 0.5);
+        background: var(--fj-surface-hover);
+        transform: translateY(-3px);
+        color: #ffffff;
+    }
+}
+
+.dj-vibe-top {
+    display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
 }
 
-.cd-value {
-    font-family: var(--fj-font-display);
-    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-    line-height: 1;
-    font-weight: 700;
-    color: #ffffff;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-}
-
-.cd-label {
+.dj-vibe-bpm {
     font-family: var(--fj-font-mono);
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--fj-text-tertiary);
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: #e9d5ff;
 }
 
-.dj-twitch-slot {
-    max-width: 720px;
-    margin: 0 auto 28px;
-    aspect-ratio: 16 / 9;
-    border-radius: var(--fj-radius-md);
-    overflow: hidden;
-    border: 1px solid var(--fj-border);
-    background: #000;
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    transition: opacity 240ms var(--fj-ease-out), transform 240ms var(--fj-ease-out);
-
-    @starting-style {
-        opacity: 0;
-        transform: scale(0.97) translateY(8px);
-    }
+.dj-vibe-icon {
+    font-size: 20px;
+    color: #c084fc;
 }
 
-.dj-twitch-slot iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
+.dj-vibe-card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 4px 0 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dj-live-pill.is-live .live-dot::after {
-        animation: none !important;
-        opacity: 0;
-    }
-
-    .dj-twitch-slot {
-        transform: none;
-        transition: opacity 160ms ease;
-
-        @starting-style {
-            opacity: 0;
-            transform: none;
-        }
-    }
+.dj-vibe-card p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--fj-text-secondary);
+    margin: 0;
+    flex: 1;
 }
 
-.dj-stream-actions {
-    display: flex;
-    flex-wrap: wrap;
+.dj-vibe-cta {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #d8b4fe;
+    margin-top: 4px;
+}
+
+.dj-logistics-card {
+    background: radial-gradient(ellipse at top left, rgba(168, 85, 247, 0.12) 0%, rgba(18, 18, 25, 0.96) 70%);
+    border: 1px solid rgba(168, 85, 247, 0.24);
+    border-radius: var(--fj-radius-lg);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.dj-logistics-items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+}
+
+.dj-logistics-item {
+    display: flex;
+    align-items: flex-start;
     gap: 12px;
 }
 
-.dj-stream-actions .fj-btn-accent {
+.dj-logistics-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(168, 85, 247, 0.15);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: #d8b4fe;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.dj-logistics-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
     color: #ffffff;
+    margin-bottom: 2px;
+}
+
+.dj-logistics-item span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--fj-text-secondary);
+}
+
+.dj-logistics-card .fj-btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 1199px) {
+    .dj-vibes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dj-logistics-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 991px) {
+    .dj-logistics-items {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
 }
 
 @media (max-width: 575px) {
@@ -518,25 +509,12 @@ body.dj-page {
         padding: calc(112px + env(safe-area-inset-top, 0px)) 0 64px;
     }
 
-    .dj-stream-card {
-        padding: 28px 16px;
+    .dj-vibes-grid {
+        grid-template-columns: 1fr;
     }
 
-    .dj-countdown-grid {
-        gap: 8px;
-    }
-
-    .cd-unit {
-        padding: 14px 4px;
-    }
-
-    .cd-value {
-        font-size: 1.75rem;
-    }
-
-    .cd-label {
-        font-size: 9.5px;
-        letter-spacing: 0.06em;
+    .dj-logistics-card {
+        padding: 22px 18px;
     }
 }
 
